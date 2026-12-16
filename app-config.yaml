@@ -225,3 +225,27 @@ permission:
 mcpActions:
   name: 'My Company Backstage' # defaults to "backstage"
   description: 'Tools for managing your software catalog, creating new services from templates, and exploring your developer portal' # optional
+
+readiness:
+  passingThreshold: 80
+  rules:
+    - id: has-owner
+      label: Defined Owner
+      field: spec.owner
+      weight: 25
+    - id: has-techdocs
+      label: TechDocs Configured
+      field: annotations.techdocs
+      weight: 25
+    - id: has-description
+      label: Service Description
+      field: metadata.description
+      weight: 20
+    - id: has-pagerduty
+      label: PagerDuty Integration
+      field: annotations.pagerduty
+      weight: 15
+    - id: standard-tags
+      label: Standard Catalog Tags
+      field: tags.standard
+      weight: 15

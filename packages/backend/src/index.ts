@@ -69,4 +69,7 @@ backend.add(import('@backstage/plugin-signals-backend'));
 // mcp actions plugin
 backend.add(import('@backstage/plugin-mcp-actions-backend'));
 
+// readiness scorecard plugin
+backend.add(import('@internal/plugin-readiness-backend'));
+
 backend.start();
